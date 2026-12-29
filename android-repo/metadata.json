@@ -1,0 +1,6 @@
+{
+  "name": "Lia Baby SWB Updater",
+  "description": "Step-by-step Sketchware Pro backup updater and download hub for Lia Baby (com.ai.app.my).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
