@@ -1,9 +1,9 @@
 # GitHub Actions থেকে Liya Baby APK বানানোর সহজ নিয়ম
 
-এই প্রজেক্টটি (`com.sayem.ai.my`) সরাসরি তোমার Firebase (`assistant-8975e`) ও `google-services.json`-এর সাথে রেডি করা আছে।
+এই প্রজেক্টটি (`com.sayem.ai.my`) সরাসরি তোমার Firebase (`assistant-8975e`) ও `app/google-services.json`-এর সাথে রেডি করা আছে।
 
-## ধাপ ১: GitHub-এ ফাইলগুলো আপলোড করো
-- এই ZIP ফাইলটি আনজিপ করে ভেতরের সব ফাইল (`.github/`, `app/`, `gradle/`, `build.gradle.kts`, `settings.gradle.kts`, `gradlew`, `gradle.properties`) তোমার GitHub repo (`ffstudio233-maker/AI`)-এর root ফোল্ডারে পুশ/আপলোড করো।
+## ধাপ ১: GitHub-এ ফাইলগুলো পুশ/আপলোড করো
+- এই ফোল্ডারের সব ফাইল (`.github/`, `app/` সহ `app/google-services.json`, `gradle/`, `build.gradle.kts`, `settings.gradle.kts`, `gradlew`, `gradle.properties`) তোমার GitHub repo (`ffstudio233-maker/Android`)-এর `main` ব্রাঞ্চে পুশ/আপলোড করো।
 
 ## ধাপ ২: Signed Release APK-এর জন্য GitHub Secrets বসাও (Google Sign-In চালু রাখতে)
 তোমার GitHub Repo → **Settings → Secrets and variables → Actions → New repository secret**:
@@ -24,5 +24,6 @@
 
 ## ধাপ ৩: APK তৈরি ও ডাউনলোড
 - GitHub Repo → **Actions → Build Liya Baby APK → Run workflow** চাপো।
-- ২–৩ মিনিট পর বিল্ড শেষ হলে নিচে **Artifacts** থেকে **`Liya-Baby-Release-Signed-APK`** ডাউনলোড করে ফোনে ইনস্টল করো।
-- *(Secrets এখনো না বসালেও সমস্যা নেই—তখন অটোমেটিক `Liya-Baby-Debug-APK` তৈরি হবে।)*
+- `build_type` হিসেবে **`auto`** অথবা **`debug`** রাখো (Secrets এখনো না বসালেও `Liya-Baby-Debug-APK` তৈরি হবে; `release` শুধু ৪টি Secret বসানোর পর দেবে)।
+- ২–৪ মিনিট পর বিল্ড শেষ হলে নিচে **Artifacts** থেকে APK ডাউনলোড করে ফোনে ইনস্টল করো।
+- *(Android 11+ ডিভাইসে ইনস্টলের পর Settings → Accessibility → `Liya Baby Full Control` এবং `All Files Access` অন করে নিও।)*
